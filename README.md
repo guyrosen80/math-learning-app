@@ -37,3 +37,19 @@ Then open the local URL shown in your terminal (usually `http://localhost:8501`)
 
 - Data availability depends on Yahoo Finance coverage for the ticker.
 - This tool is for informational purposes only and is not financial advice.
+
+## SOXX semiconductor constituent ranking
+
+You can rank SOXX ETF constituents with a semiconductor-focused multi-factor model:
+
+```bash
+python soxx_semiconductor_ranker.py --top 30 --csv soxx_rankings.csv
+```
+
+What it does:
+- Pulls SOXX holdings via `yfinance` fund data (`equity_holdings` / `top_holdings`)
+- Collects valuation, profitability, growth, balance-sheet, and risk/momentum metrics
+- Scores each metric on percentile ranks (direction-aware)
+- Builds pillar scores and a weighted composite score
+- Outputs a ranked table and optional full CSV
+
